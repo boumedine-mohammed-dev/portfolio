@@ -12,7 +12,6 @@ const openSans = Open_Sans({
   display: "swap",
 });
 export const metadata = {
-  // -------- Arabic --------
   title: "BM DEV Portfolio",
   icons: {
     icon: "/image/BM_DEV_Logo.png",
@@ -26,21 +25,11 @@ export const metadata = {
   authors: [{ name: "Mohammed Boumedine" }],
   creator: "BM DEV",
   publisher: "BM DEV",
-  alternates: {
-    canonical: "https://bmdev.com",
-    languages: {
-      "en-US": "https://bmdev.com/en",
-      "fr-FR": "https://bmdev.com/fr",
-      "ar-DZ": "https://bmdev.com",
-    },
-  },
-
-  // -------- Open Graph --------
   openGraph: {
     title: "BM DEV | Full Stack Developer",
     description:
       "Full Stack Web Developer specialized in Next.js, React, Node.js, Firebase, Strapi, Cloudinary, PostgreSQL and MongoDB. I build websites, e-commerce stores and custom apps.",
-    url: "https://bmdev.com",
+    url: "https://bmdevportfolio.vercel.app",
     siteName: "BM DEV Portfolio",
     images: [
       {
@@ -50,36 +39,7 @@ export const metadata = {
         alt: "BM DEV Portfolio",
       },
     ],
-    locale: "ar_DZ",
     type: "website",
-  },
-
-  // -------- Twitter Cards --------
-  twitter: {
-    card: "summary_large_image",
-    title: "BM DEV | Full Stack Developer",
-    description:
-      "I’m Mohammed Boumedine, a Full Stack Web Developer specialized in React, Next.js, Node.js, Firebase, Strapi, Cloudinary, and more.",
-    images: ["/image/BM_DEV_Logo.png"],
-    creator: "@BM_DEV",
-  },
-
-  // -------- English Version --------
-  en: {
-    title: "BM DEV | Full Stack Web Developer",
-    description:
-      "I'm Mohammed Boumedine, a Full Stack Developer building high-performance websites, e-commerce platforms, and custom apps using React, Next.js, Node.js, Strapi, Firebase, and PostgreSQL.",
-    keywords:
-      "BM DEV, Mohammed Boumedine, Web Developer, Full Stack Developer, React, Next.js, Node.js, TypeScript, TailwindCSS, Firebase, Cloudinary, PostgreSQL, MongoDB, E-commerce, Web Design",
-  },
-
-  // -------- French Version --------
-  fr: {
-    title: "BM DEV | Développeur Web Full Stack",
-    description:
-      "Je suis Mohammed Boumedine, Développeur Web Full Stack spécialisé dans la création de sites web, boutiques e-commerce et applications personnalisées avec React, Next.js, Node.js, Strapi, Firebase et PostgreSQL.",
-    keywords:
-      "BM DEV, Mohammed Boumedine, Développeur Web, Full Stack, Création de sites, Développement Web, React, Next.js, Node.js, Strapi, Firebase, Cloudinary, PostgreSQL, MongoDB, E-commerce, Boutique en ligne",
   },
 };
 
