@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useRef } from 'react';
-import { motion, useTransform, useScroll } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { motion, useMotionValue } from 'framer-motion';
 import {
     SiNextdotjs,
     SiReact,
@@ -20,19 +20,157 @@ import {
 } from 'react-icons/si';
 import { FiExternalLink } from 'react-icons/fi';
 
+const ONE_SECOND = 1000;
+const AUTO_DELAY = ONE_SECOND * 10;
+const DRAG_BUFFER = 50;
+const SPRING_OPTIONS = {
+    type: "spring",
+    mass: 3,
+    stiffness: 400,
+    damping: 50,
+};
+
+const ProjectCard = ({ card, isActive }) => {
+    return (
+        <motion.div
+            className="group relative h-[400px] w-[350px] md:h-[520px] md:w-[520px] flex-shrink-0 overflow-hidden 
+                       rounded-2xl shadow-xl border border-[#ffffff10] mx-auto"
+            whileHover={{ scale: 1.04 }}
+            animate={{
+                scale: isActive ? 0.95 : 0.85,
+            }}
+            transition={SPRING_OPTIONS}
+        >
+            {/* Background Image */}
+            <div
+                style={{
+                    backgroundImage: `url(${card.url})`,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                }}
+                className="absolute inset-0 z-0 transition-transform duration-500 group-hover:scale-110"
+            />
+
+            {/* Dark Overlay */}
+            <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+
+            {/* Content */}
+            <div className="absolute bottom-0 z-20 w-full p-3 sm:p-4 lg:p-6">
+                <h3 className="text-base sm:text-lg lg:text-xl xl:text-2xl font-bold text-white mb-1 sm:mb-2 drop-shadow-md">
+                    {card.title}
+                </h3>
+                <p className="text-gray-300 text-xs sm:text-sm lg:text-base mb-2 sm:mb-3 lg:mb-4 line-clamp-2 sm:line-clamp-3">
+                    {card.description}
+                </p>
+
+                {/* Tech Stack */}
+                <div className="flex flex-wrap gap-1 sm:gap-2 mb-2 sm:mb-3 lg:mb-4">
+                    {card.tech.map((t, i) => {
+                        // Safe rendering: only render Icon if provided
+                        if (t.Icon) {
+                            const Icon = t.Icon;
+                            return (
+                                <div
+                                    key={i}
+                                    className="flex items-center gap-1 sm:gap-2 bg-black/30 border border-white/10 
+                                               px-2 py-1 sm:px-3 rounded-full backdrop-blur-sm"
+                                >
+                                    <Icon size={14} className="sm:w-4 sm:h-4 lg:w-[18px] lg:h-[18px]" color={t.color || "#fff"} />
+                                    <span className="text-[10px] sm:text-xs lg:text-sm text-white">{t.name}</span>
+                                </div>
+                            );
+                        } else {
+                            // Text fallback badge for technologies with no icon
+                            return (
+                                <div
+                                    key={i}
+                                    className="text-[10px] sm:text-xs lg:text-sm text-white bg-black/30 border border-white/10 
+                                               px-2 py-1 sm:px-3 rounded-full backdrop-blur-sm"
+                                >
+                                    {t.name}
+                                </div>
+                            );
+                        }
+                    })}
+                </div>
+
+                {/* Preview Button */}
+                <a
+                    href={card.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1 sm:gap-2 bg-[#0055ff] hover:bg-[#0040d6] 
+                               text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg transition duration-300 text-xs sm:text-sm lg:text-base w-fit"
+                >
+                    <FiExternalLink size={14} className="sm:w-4 sm:h-4 lg:w-[18px] lg:h-[18px]" />
+                    Preview
+                </a>
+            </div>
+        </motion.div>
+    );
+};
+
+const ProjectsCards = ({ projects, cardIndex }) => {
+    return (
+        <>
+            {projects.map((card, idx) => {
+                return (
+                    <motion.div
+                        key={card.id}
+                        className="aspect-auto w-screen shrink-0 flex items-center justify-center px-4"
+                    >
+                        <ProjectCard
+                            card={card}
+                            isActive={cardIndex === idx}
+                        />
+                    </motion.div>
+                );
+            })}
+        </>
+    );
+};
+
+const Dots = ({ cardIndex, setCardIndex, projects }) => {
+    return (
+        <div className="mt-4 flex w-full justify-center gap-2">
+            {projects.map((_, idx) => {
+                return (
+                    <button
+                        key={idx}
+                        onClick={() => setCardIndex(idx)}
+                        className={`h-3 w-3 rounded-full transition-colors ${idx === cardIndex ? "bg-[#0055ff]" : "bg-gray-500"
+                            }`}
+                    />
+                );
+            })}
+        </div>
+    );
+};
+
+const GradientEdges = () => {
+    return (
+        <>
+            <div className="pointer-events-none absolute bottom-0 left-0 top-0 w-[10vw] max-w-[100px] bg-gradient-to-r from-black/50 to-black/0" />
+            <div className="pointer-events-none absolute bottom-0 right-0 top-0 w-[10vw] max-w-[100px] bg-gradient-to-l from-black/50 to-black/0" />
+        </>
+    );
+};
+
 export default function ProjectsScroll() {
+    const [cardIndex, setCardIndex] = useState(0);
+    const dragX = useMotionValue(0);
+
     const projects = [
         {
             id: 1,
             url: '/image/Ecommerce.png',
             title: "E-Commerce Platform",
             description:
-                "An advanced e-commerce platform for women’s clothing with product management, cart, payments, and a modern UI.",
+                "An advanced e-commerce platform for women's clothing with product management, cart, payments, and a modern UI.",
             link: "https://ecommerce-web-kohl.vercel.app",
             tech: [
                 { name: "React", Icon: SiReact, color: "#61DAFB" },
                 { name: "Redux", Icon: SiRedux, color: "#764ABC" },
-                // Material UI / Formik icons can be missing in some icon sets; use text fallback instead
                 { name: "Material UI" },
                 { name: "Formik" },
                 { name: "Strapi", Icon: SiStrapi, color: "#8E75FF" },
@@ -50,8 +188,6 @@ export default function ProjectsScroll() {
             link: "https://cours-ai-sand.vercel.app",
             tech: [
                 { name: "Next.js", Icon: SiNextdotjs, color: "#000000" },
-                // Clerk, Gemini, Stability, Neon, Drizzle may not have stable icons in react-icons.
-                // We'll display them as text badges to avoid import errors.
                 { name: "Clerk" },
                 { name: "Gemini (AI)" },
                 { name: "Stability AI" },
@@ -90,10 +226,22 @@ export default function ProjectsScroll() {
             ],
         },
     ];
+
+
+    const onDragEnd = () => {
+        const x = dragX.get();
+        if (x <= -DRAG_BUFFER && cardIndex < projects.length - 1) {
+            setCardIndex((pv) => pv + 1);
+        } else if (x >= DRAG_BUFFER && cardIndex > 0) {
+            setCardIndex((pv) => pv - 1);
+        }
+    };
+
     const itemVariants = {
         hidden: { opacity: 0, y: 20 },
         visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
     };
+
     const fadeInUp = {
         hidden: { opacity: 0, y: 60 },
         visible: {
@@ -104,49 +252,70 @@ export default function ProjectsScroll() {
     };
 
     return (
-        <div id='projects' className=" py-8 sm:py-12">
+        <div id='projects' className="py-8 sm:py-12">
             {/* Section Header */}
             <motion.div
                 className="flex flex-col justify-center items-center w-fit mx-auto gap-[8px]
-                  shadow-[0px_4px_10px_#00000033] border border-[#ffffff15] 
-                  rounded-[12px] p-[14px] sm:p-[18px] md:p-[22px] 
-                  bg-[linear-gradient(0deg,#0055fe20_0%,_#99999925_100%)]"
+                          shadow-[0px_4px_10px_#00000033] border border-[#ffffff15] 
+                          rounded-[12px] p-[14px] sm:p-[18px] md:p-[22px] 
+                          bg-[linear-gradient(0deg,#0055fe20_0%,_#99999925_100%)]"
                 whileHover={{ scale: 1.05 }}
             >
                 <div className="w-[80%] max-w-[150px] h-[2px] 
-                        bg-[linear-gradient(90deg,#0055ff00_0%,#0055ff_50%,_#0055ff00_100%)] 
-                        mx-auto mb-[10px]"></div>
+                                bg-[linear-gradient(90deg,#0055ff00_0%,#0055ff_50%,_#0055ff00_100%)] 
+                                mx-auto mb-[10px]"></div>
 
                 <div className="flex flex-row justify-center items-center w-[250px]">
                     <div
                         className="w-[6px] h-[6px] sm:w-[7px] sm:h-[7px] md:w-[8px] md:h-[8px] 
-                          border border-[#ffffffa0] rounded-full mr-[8px]"></div>
+                                  border border-[#ffffffa0] rounded-full mr-[8px]"></div>
                     <span className="text-[16px] sm:text-[18px] md:text-[30px] font-dm-sans font-medium 
-                           leading-[24px] text-center text-white">
+                                   leading-[24px] text-center text-white">
                         My Projects
                     </span>
                 </div>
             </motion.div>
+
             <motion.div
                 className="flex flex-col justify-center items-center w-fit mx-auto gap-[8px]"
                 variants={fadeInUp}
                 whileHover={{ scale: 1.08 }}
             >
-                <motion.div className=" mt-10 mb-6" variants={itemVariants}>
-                    <h2 className=" text-center text-[33px] sm:text-[45px] md:text-[58px] font-dm-sans font-normal leading-[42px] sm:leading-[60px] md:leading-[76px] text-white mb-4">
+                <motion.div className="mt-10 mb-6" variants={itemVariants}>
+                    <h2 className="text-center text-[33px] sm:text-[45px] md:text-[58px] font-dm-sans font-normal leading-[42px] sm:leading-[60px] md:leading-[76px] text-white mb-4">
                         Recent <span className='text-[#0055fe]'>Project</span> Highlights
                     </h2>
                 </motion.div>
-                <motion.p className=" text-center text-[14px] md:text-[16px] text-[#ffffff99] max-w-[600px] mx-auto" variants={itemVariants}>
+                <motion.p className="text-center text-[14px] md:text-[16px] text-[#ffffff99] max-w-[600px] mx-auto" variants={itemVariants}>
                     Latest Work I Completed That Demonstrates My Expertise in Building Modern Web Applications and Delivering an Exceptional User Experience
                 </motion.p>
             </motion.div>
 
+            {/* Swipe Carousel Section */}
+            <div className="w-full mx-auto mt-16 relative overflow-hidden py-8">
+                <motion.div
+                    drag="x"
+                    dragConstraints={{
+                        left: 0,
+                        right: 0,
+                    }}
+                    style={{
+                        x: dragX,
+                    }}
+                    animate={{
+                        translateX: `-${cardIndex * 100}%`,
+                    }}
+                    transition={SPRING_OPTIONS}
+                    onDragEnd={onDragEnd}
+                    className="flex cursor-grab items-center active:cursor-grabbing"
+                >
+                    <ProjectsCards projects={projects} cardIndex={cardIndex} />
+                </motion.div>
 
-            {/* Horizontal Scroll Section */}
-            <div className="max-w-[1200px] mx-auto mt-10">
-                <HorizontalScrollCarousel cards={projects} />
+                <Dots cardIndex={cardIndex} setCardIndex={setCardIndex} projects={projects} />
+                <GradientEdges />
             </div>
+
             <motion.div
                 className="w-full h-[1px] bg-[linear-gradient(90deg,#ffffff05_0%,#ffffff19_50%,_#ffffff05_100%)] mx-auto mt-[80px]"
                 initial={{ scaleX: 0 }}
@@ -154,97 +323,6 @@ export default function ProjectsScroll() {
                 transition={{ duration: 1.2, ease: "easeOut" }}
                 viewport={{ once: true }}
             />
-
         </div>
-    );
-}
-
-function HorizontalScrollCarousel({ cards }) {
-    const targetRef = useRef(null);
-    const { scrollYProgress } = useScroll({ target: targetRef });
-    const x = useTransform(scrollYProgress, [0, 1], ["1%", "-95%"]);
-
-    return (
-        <section ref={targetRef} className="relative h-[220vh]">
-            <div className="sticky top-0 flex h-screen items-center overflow-hidden">
-                <motion.div style={{ x }} className="flex gap-8 px-6">
-                    {cards.map((card) => (
-                        <motion.div
-                            key={card.id}
-                            className="group relative h-[520px] w-[520px] flex-shrink-0 overflow-hidden 
-                 rounded-2xl shadow-xl border border-[#ffffff10]"
-                            whileHover={{ scale: 1.04 }}
-                            transition={{ duration: 0.35 }}
-                        >
-                            {/* Background Image */}
-                            <div
-                                style={{
-                                    backgroundImage: `url(${card.url})`,
-                                    backgroundSize: "cover",
-                                    backgroundPosition: "center",
-                                }}
-                                className="absolute inset-0 z-0 transition-transform duration-500 group-hover:scale-110"
-                            />
-
-                            {/* Dark Overlay */}
-                            <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-
-                            {/* Content */}
-                            <div className="absolute bottom-0 z-20 w-full p-6">
-                                <h3 className="text-xl sm:text-2xl font-bold text-white mb-2 drop-shadow-md">
-                                    {card.title}
-                                </h3>
-                                <p className="text-gray-300 text-sm sm:text-base mb-4 line-clamp-3">
-                                    {card.description}
-                                </p>
-
-                                {/* Tech Stack */}
-                                <div className="flex flex-wrap gap-2 mb-4">
-                                    {card.tech.map((t, i) => {
-                                        // Safe rendering: only render Icon if provided
-                                        if (t.Icon) {
-                                            const Icon = t.Icon;
-                                            return (
-                                                <div
-                                                    key={i}
-                                                    className="flex items-center gap-2 bg-black/30 border border-white/10 
-                         px-3 py-1 rounded-full backdrop-blur-sm"
-                                                >
-                                                    <Icon size={18} color={t.color || "#fff"} />
-                                                    <span className="text-xs sm:text-sm text-white">{t.name}</span>
-                                                </div>
-                                            );
-                                        } else {
-                                            // Text fallback badge for technologies with no icon
-                                            return (
-                                                <div
-                                                    key={i}
-                                                    className="text-xs sm:text-sm text-white bg-black/30 border border-white/10 
-                         px-3 py-1 rounded-full backdrop-blur-sm"
-                                                >
-                                                    {t.name}
-                                                </div>
-                                            );
-                                        }
-                                    })}
-                                </div>
-
-                                {/* Preview Button */}
-                                <a
-                                    href={card.link}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="flex items-center gap-2 bg-[#0055ff] hover:bg-[#0040d6] 
-                           text-white px-4 py-2 rounded-lg transition duration-300"
-                                >
-                                    <FiExternalLink size={18} />
-                                    Preview
-                                </a>
-                            </div>
-                        </motion.div>
-                    ))}
-                </motion.div>
-            </div>
-        </section>
     );
 }
