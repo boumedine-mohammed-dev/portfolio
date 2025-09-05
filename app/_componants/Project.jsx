@@ -162,6 +162,97 @@ export default function ProjectsScroll() {
 
     const projects = [
         {
+            id: 5,
+            url: '/image/budz.png',
+            title: "Budz DZ Restaurant Website (Rebuilt)",
+            description:
+                "Rebuilt and modernized the Budz DZ restaurant website using a custom MERN stack. This version focuses on speed, scalability, and modern UI, replacing the original WordPress build.",
+            link: "https://budz-dz.com",
+            tech: [
+                { name: "Next.js", Icon: SiNextdotjs, color: "#000000" },
+                { name: "React", Icon: SiReact, color: "#61DAFB" },
+                { name: "TailwindCSS", Icon: SiTailwindcss, color: "#06B6D4" },
+                { name: "Node.js", Icon: SiNodedotjs, color: "#339933" },
+                { name: "Express", Icon: SiExpress, color: "#000000" },
+                { name: "MongoDB", Icon: SiMongodb, color: "#47A248" },
+                { name: "Cloudinary", Icon: SiCloudinary, color: "#4285F4" },
+                { name: "GitHub", Icon: SiGithub, color: "#181717" },
+            ],
+        },
+        {
+            id: 6,
+            url: '/image/Sports.png', // Screenshot path
+            title: "Galactical Pharm – Sports Nutrition Brand (Rebuilt)",
+            description:
+                "A modern rebuild of Galactical Pharm's e-commerce platform, showcasing premium supplements with a fast Next.js frontend, secure payments, and scalable backend.",
+            link: "https://galacticalpharm.com",
+            tech: [
+                { name: "Next.js", Icon: SiNextdotjs, color: "#000000" },
+                { name: "React", Icon: SiReact, color: "#61DAFB" },
+                { name: "TailwindCSS", Icon: SiTailwindcss, color: "#06B6D4" },
+                { name: "Node.js", Icon: SiNodedotjs, color: "#339933" },
+                { name: "Express", Icon: SiExpress, color: "#000000" },
+                { name: "MongoDB", Icon: SiMongodb, color: "#47A248" },
+                { name: "Stripe", Icon: SiStripe, color: "#008CDD" },
+                { name: "GitHub", Icon: SiGithub, color: "#181717" },
+            ],
+        },
+
+        {
+            id: 7,
+            url: '/image/kawtherbenouis.png', // Screenshot path
+            title: "Kawther Benouis – Personal Writing Platform (Rebuilt)",
+            description:
+                "A redesigned platform for Kawther Benouis, showcasing thoughtful articles, journals, and premium subscription content. Built with a modern React/Next.js stack for speed and a clean reading experience.",
+            link: "https://kawtherbenouis.com",
+            tech: [
+                { name: "Next.js", Icon: SiNextdotjs, color: "#000000" },
+                { name: "React", Icon: SiReact, color: "#61DAFB" },
+                { name: "TailwindCSS", Icon: SiTailwindcss, color: "#06B6D4" },
+                { name: "Node.js", Icon: SiNodedotjs, color: "#339933" },
+                { name: "Express", Icon: SiExpress, color: "#000000" },
+                { name: "MongoDB", Icon: SiMongodb, color: "#47A248" },
+                { name: "Stripe", Icon: SiStripe, color: "#008CDD" },
+                { name: "GitHub", Icon: SiGithub, color: "#181717" },
+            ],
+        },
+
+        {
+            id: 8,
+            url: '/image/auto.png', // Screenshot path
+            title: "RZ Auto – Mobile Car Detailing Service (Rebuilt)",
+            description:
+                "A sleek, responsive website for RZ Auto, a mobile car detailing company in France. Rebuilt for speed, SEO, and modern UI/UX with booking and service showcase sections.",
+            link: "https://rz-auto.fr",
+            tech: [
+                { name: "Next.js", Icon: SiNextdotjs, color: "#000000" },
+                { name: "React", Icon: SiReact, color: "#61DAFB" },
+                { name: "TailwindCSS", Icon: SiTailwindcss, color: "#06B6D4" },
+                { name: "Node.js", Icon: SiNodedotjs, color: "#339933" },
+                { name: "Express", Icon: SiExpress, color: "#000000" },
+                { name: "MongoDB", Icon: SiMongodb, color: "#47A248" },
+                { name: "GitHub", Icon: SiGithub, color: "#181717" },
+            ],
+        },
+        {
+            id: 9,
+            url: '/image/lavue.png', // Screenshot path
+            title: "LaVue Lengnau – Modern Terrace Villas (Rebuilt)",
+            description:
+                "A luxury real estate project website rebuilt with a modern tech stack to showcase 14 terrace villas in Lengnau, Bern. Features include dynamic property pages, SEO optimization, and a high-performance backend.",
+            link: "https://lavue-lengnau.ch",
+            tech: [
+                { name: "Next.js", Icon: SiNextdotjs, color: "#000000" },
+                { name: "React", Icon: SiReact, color: "#61DAFB" },
+                { name: "TailwindCSS", Icon: SiTailwindcss, color: "#06B6D4" },
+                { name: "Node.js", Icon: SiNodedotjs, color: "#339933" },
+                { name: "Express", Icon: SiExpress, color: "#000000" },
+                { name: "PostgreSQL", Icon: SiPostgresql, color: "#336791" },
+                { name: "GitHub", Icon: SiGithub, color: "#181717" },
+            ],
+        },
+
+        {
             id: 1,
             url: '/image/Ecommerce.png',
             title: "E-Commerce Platform",
@@ -225,6 +316,7 @@ export default function ProjectsScroll() {
                 { name: "Firebase", Icon: SiFirebase, color: "#FFCA28" },
             ],
         },
+
     ];
 
 
