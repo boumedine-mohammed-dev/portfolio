@@ -3,23 +3,11 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import {
-    SiNextdotjs,
-    SiReact,
-    SiJavascript,
-    SiTypescript,
-    SiTailwindcss,
-    SiNodedotjs,
-    SiExpress,
-    SiStrapi,
-    SiRedux,
-    SiPython,
-    SiFirebase,
-    SiCloudinary,
-    SiMongodb,
-    SiPostgresql,
-    SiGit,
-    SiGithub
-} from 'react-icons/si';
+    SiNextdotjs, SiReact, SiJavascript, SiTypescript, SiRedux, SiTailwindcss,
+    SiNodedotjs, SiExpress, SiStrapi, SiFirebase, SiCloudinary, SiPython,
+    SiMongodb, SiPostgresql, SiGit, SiGithub, SiSocketdotio,
+    SiPostman, SiVercel
+} from "react-icons/si";
 
 function Skills() {
     const aboutRef = useRef(null);
@@ -55,7 +43,7 @@ function Skills() {
         }
     };
 
-
+    const ZustandIcon = SiReact;
     const frontendSkills = [
         { name: 'Next.js', Icon: SiNextdotjs, color: '#000000' },
         { name: 'React.js', Icon: SiReact, color: '#61DAFB' },
@@ -63,8 +51,8 @@ function Skills() {
         { name: 'TypeScript', Icon: SiTypescript, color: '#3178C6' },
         { name: 'Redux', Icon: SiRedux, color: '#764ABC' },
         { name: 'TailwindCSS', Icon: SiTailwindcss, color: '#38BDF8' },
+        { name: 'Zustand', Icon: ZustandIcon, color: '#FFB300' }, // custom
     ];
-
 
     const backendSkills = [
         { name: 'Node.js', Icon: SiNodedotjs, color: '#3C873A' },
@@ -73,14 +61,17 @@ function Skills() {
         { name: 'Firebase', Icon: SiFirebase, color: '#FFCA28' },
         { name: 'Cloudinary', Icon: SiCloudinary, color: '#4285F4' },
         { name: 'Python', Icon: SiPython, color: '#3776AB' },
-    ];
+        { name: 'Socket.io', Icon: SiSocketdotio, color: '#010101' },
 
+    ];
 
     const databaseSkills = [
         { name: 'MongoDB', Icon: SiMongodb, color: '#4FAA41' },
         { name: 'PostgreSQL', Icon: SiPostgresql, color: '#336791' },
         { name: 'Git', Icon: SiGit, color: '#F05032' },
         { name: 'GitHub', Icon: SiGithub, color: '#ffffff' },
+        { name: 'Vercel', Icon: SiVercel, color: '#000000' },
+        { name: 'Postman', Icon: SiPostman, color: '#FF6C37' },
     ];
 
 

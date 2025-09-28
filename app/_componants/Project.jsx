@@ -17,6 +17,8 @@ import {
     SiStripe,
     SiFirebase,
     SiRedux,
+    SiSocketdotio,
+    SiThemoviedatabase,
 } from 'react-icons/si';
 import { FiExternalLink } from 'react-icons/fi';
 
@@ -162,96 +164,38 @@ export default function ProjectsScroll() {
 
     const projects = [
         {
-            id: 5,
-            url: '/image/budz.png',
-            title: "Budz DZ Restaurant Website (Rebuilt)",
-            description:
-                "Rebuilt and modernized the Budz DZ restaurant website using a custom MERN stack. This version focuses on speed, scalability, and modern UI, replacing the original WordPress build.",
-            link: "https://budz-dz.com",
-            tech: [
-                { name: "Next.js", Icon: SiNextdotjs, color: "#000000" },
-                { name: "React", Icon: SiReact, color: "#61DAFB" },
-                { name: "TailwindCSS", Icon: SiTailwindcss, color: "#06B6D4" },
-                { name: "Node.js", Icon: SiNodedotjs, color: "#339933" },
-                { name: "Express", Icon: SiExpress, color: "#000000" },
-                { name: "MongoDB", Icon: SiMongodb, color: "#47A248" },
-                { name: "Cloudinary", Icon: SiCloudinary, color: "#4285F4" },
-                { name: "GitHub", Icon: SiGithub, color: "#181717" },
-            ],
-        },
-        {
-            id: 6,
-            url: '/image/Sports.png', // Screenshot path
-            title: "Galactical Pharm – Sports Nutrition Brand (Rebuilt)",
-            description:
-                "A modern rebuild of Galactical Pharm's e-commerce platform, showcasing premium supplements with a fast Next.js frontend, secure payments, and scalable backend.",
-            link: "https://galacticalpharm.com",
-            tech: [
-                { name: "Next.js", Icon: SiNextdotjs, color: "#000000" },
-                { name: "React", Icon: SiReact, color: "#61DAFB" },
-                { name: "TailwindCSS", Icon: SiTailwindcss, color: "#06B6D4" },
-                { name: "Node.js", Icon: SiNodedotjs, color: "#339933" },
-                { name: "Express", Icon: SiExpress, color: "#000000" },
-                { name: "MongoDB", Icon: SiMongodb, color: "#47A248" },
-                { name: "Stripe", Icon: SiStripe, color: "#008CDD" },
-                { name: "GitHub", Icon: SiGithub, color: "#181717" },
-            ],
-        },
-
-        {
             id: 7,
-            url: '/image/kawtherbenouis.png', // Screenshot path
-            title: "Kawther Benouis – Personal Writing Platform (Rebuilt)",
+            url: '/image/netflix.png', // Screenshot path
+            title: "Netflix Clone",
             description:
-                "A redesigned platform for Kawther Benouis, showcasing thoughtful articles, journals, and premium subscription content. Built with a modern React/Next.js stack for speed and a clean reading experience.",
-            link: "https://kawtherbenouis.com",
+                "A Netflix-inspired web application with user authentication and dynamic movies fetched from the TMDB API. Features a responsive UI and state management with Zustand.",
+            link: "https://netflix-ecru-nine.vercel.app",
             tech: [
-                { name: "Next.js", Icon: SiNextdotjs, color: "#000000" },
                 { name: "React", Icon: SiReact, color: "#61DAFB" },
-                { name: "TailwindCSS", Icon: SiTailwindcss, color: "#06B6D4" },
+                { name: "Zustand", Icon: SiReact, color: "#FFB300" },
                 { name: "Node.js", Icon: SiNodedotjs, color: "#339933" },
                 { name: "Express", Icon: SiExpress, color: "#000000" },
-                { name: "MongoDB", Icon: SiMongodb, color: "#47A248" },
-                { name: "Stripe", Icon: SiStripe, color: "#008CDD" },
+                { name: "TMDB API", Icon: SiThemoviedatabase, color: "#01D277" },
                 { name: "GitHub", Icon: SiGithub, color: "#181717" },
             ],
         },
-
         {
             id: 8,
-            url: '/image/auto.png', // Screenshot path
-            title: "RZ Auto – Mobile Car Detailing Service (Rebuilt)",
+            url: '/image/chat.png', // Screenshot path
+            title: "Realtime Chat App",
             description:
-                "A sleek, responsive website for RZ Auto, a mobile car detailing company in France. Rebuilt for speed, SEO, and modern UI/UX with booking and service showcase sections.",
-            link: "https://rz-auto.fr",
+                "A modern chat application with real-time messaging, user presence, and state management using Zustand. Built with Node.js, Express, and Socket.io for instant communication.",
+            link: "https://chat-app-zeta-six-32.vercel.app",
             tech: [
-                { name: "Next.js", Icon: SiNextdotjs, color: "#000000" },
                 { name: "React", Icon: SiReact, color: "#61DAFB" },
-                { name: "TailwindCSS", Icon: SiTailwindcss, color: "#06B6D4" },
+                { name: "Zustand", Icon: SiReact, color: "#FFB300" },
+                { name: "DaisyUI", Icon: SiTailwindcss, color: "#06B6D4" }, // DaisyUI built on Tailwind
                 { name: "Node.js", Icon: SiNodedotjs, color: "#339933" },
                 { name: "Express", Icon: SiExpress, color: "#000000" },
-                { name: "MongoDB", Icon: SiMongodb, color: "#47A248" },
+                { name: "Socket.io", Icon: SiSocketdotio, color: "#010101" },
                 { name: "GitHub", Icon: SiGithub, color: "#181717" },
             ],
         },
-        {
-            id: 9,
-            url: '/image/lavue.png', // Screenshot path
-            title: "LaVue Lengnau – Modern Terrace Villas (Rebuilt)",
-            description:
-                "A luxury real estate project website rebuilt with a modern tech stack to showcase 14 terrace villas in Lengnau, Bern. Features include dynamic property pages, SEO optimization, and a high-performance backend.",
-            link: "https://lavue-lengnau.ch",
-            tech: [
-                { name: "Next.js", Icon: SiNextdotjs, color: "#000000" },
-                { name: "React", Icon: SiReact, color: "#61DAFB" },
-                { name: "TailwindCSS", Icon: SiTailwindcss, color: "#06B6D4" },
-                { name: "Node.js", Icon: SiNodedotjs, color: "#339933" },
-                { name: "Express", Icon: SiExpress, color: "#000000" },
-                { name: "PostgreSQL", Icon: SiPostgresql, color: "#336791" },
-                { name: "GitHub", Icon: SiGithub, color: "#181717" },
-            ],
-        },
-
         {
             id: 1,
             url: '/image/Ecommerce.png',

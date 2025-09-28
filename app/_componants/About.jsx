@@ -138,7 +138,7 @@ function About() {
                                                 w-full border border-[#ffffff19] 
                                                 rounded-[15px] mt-[10px]">
                                     <motion.img
-                                        src="/image/about.jpg"
+                                        src="/image/Me.png"
                                         alt="About Image"
                                         className="w-full h-auto max-w-full object-cover rounded-[14px]"
                                         whileHover={{ scale: 1.05 }}
